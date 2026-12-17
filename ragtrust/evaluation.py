@@ -86,7 +86,7 @@ def retrieval_experiment(
 
 
 def is_quota_error(error):
-    """Identify Gemini API quota exhaustion."""
+    """Identify Gemini API quota and rate-limit errors."""
 
     message = str(error).upper()
 
@@ -94,6 +94,21 @@ def is_quota_error(error):
         "429" in message
         or "RESOURCE_EXHAUSTED" in message
         or "QUOTA EXCEEDED" in message
+        or "RATE LIMIT" in message
+    )
+
+
+def save_results(results):
+    """Save evaluation results immediately."""
+
+    REPORT_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    results.to_csv(
+        REPORT_PATH,
+        index=False
     )
 
 
@@ -105,10 +120,14 @@ def answer_evaluation(
     max_questions=5
 ):
     """
-    Evaluate new questions without repeating completed questions.
+    Evaluate questions without repeating completed evaluations.
 
-    Keeps the latest record for each question ID.
-    Saves results after every attempt.
+    Features:
+    - Keeps the latest attempt for each question ID.
+    - Saves progress after every attempt.
+    - Preserves actual API error messages.
+    - Reuses generated answers when only judging needs retrying.
+    - Stops when Gemini quota is exhausted.
     """
 
     REPORT_PATH.parent.mkdir(
@@ -116,13 +135,13 @@ def answer_evaluation(
         exist_ok=True
     )
 
-    # Load previously saved results.
+    # Load previous evaluation results.
     if REPORT_PATH.exists():
         previous_results = pd.read_csv(REPORT_PATH)
     else:
         previous_results = pd.DataFrame()
 
-    # Remove duplicate records, keeping the latest attempt.
+    # Remove duplicate question records.
     if not previous_results.empty:
         previous_results = previous_results.drop_duplicates(
             subset=["question_id"],
@@ -143,15 +162,7 @@ def answer_evaluation(
             ].astype(str)
         )
 
-    elif (
-        not previous_results.empty
-        and "question_id" in previous_results.columns
-    ):
-        completed_ids = set(
-            previous_results["question_id"].astype(str)
-        )
-
-    # Select only questions that have not been completed.
+    # Select questions that still need evaluation.
     remaining_questions = [
         item for item in questions
         if str(item["id"]) not in completed_ids
@@ -162,7 +173,7 @@ def answer_evaluation(
     if not selected_questions:
         return previous_results
 
-    # Prepare document retrieval.
+    # Build the retrieval system.
     chunks = chunk_documents(
         documents,
         chunk_size=chunk_size,
@@ -173,25 +184,62 @@ def answer_evaluation(
 
     results = previous_results.copy()
 
+    # Store previous records for possible answer reuse.
+    previous_records = {}
+
+    if not previous_results.empty:
+        previous_records = {
+            str(row["question_id"]): row
+            for _, row in previous_results.iterrows()
+        }
+
     # Evaluate selected questions.
     for item in selected_questions:
 
-        retrieved = retriever.search(
-            item["question"],
-            top_k=top_k
-        )
+        question_id = str(item["id"])
+
+        print(f"\nEvaluating {question_id}...")
 
         answer = ""
         score = None
         reason = ""
         status = "completed"
+        retrieved = []
 
         try:
-            answer = generate_answer(
+            # Retrieve relevant document chunks.
+            retrieved = retriever.search(
                 item["question"],
-                retrieved
+                top_k=top_k
             )
 
+            # Reuse an earlier generated answer if available.
+            old_record = previous_records.get(question_id, {})
+
+            old_answer = old_record.get("answer", "")
+
+            reuse_answer = (
+                isinstance(old_answer, str)
+                and bool(old_answer.strip())
+                and old_record.get("evaluation_status")
+                == "quota_exceeded"
+            )
+
+            if reuse_answer:
+                answer = old_answer
+
+                print(
+                    f"Reusing saved answer for {question_id}. "
+                    "Skipping answer generation."
+                )
+
+            else:
+                answer = generate_answer(
+                    item["question"],
+                    retrieved
+                )
+
+            # Evaluate answer faithfulness.
             judge = judge_faithfulness(
                 item["question"],
                 answer,
@@ -201,18 +249,34 @@ def answer_evaluation(
             score = judge["score"]
             reason = judge["reason"]
 
+            print(
+                f"{question_id} completed. "
+                f"Faithfulness score: {score}/5"
+            )
+
         except Exception as error:
+
+            # Preserve the real API error.
+            reason = str(error)
 
             if is_quota_error(error):
                 status = "quota_exceeded"
-                reason = (
-                    "Gemini API quota exhausted. "
-                    "Evaluation stopped."
+
+                print("\nGEMINI API QUOTA ERROR:")
+                print(reason)
+
+                print(
+                    "\nEvaluation stopped. "
+                    "Existing results have been preserved."
                 )
+
             else:
                 status = "error"
-                reason = str(error)
 
+                print("\nEVALUATION ERROR:")
+                print(reason)
+
+        # Prepare the latest evaluation record.
         new_row = {
             "question_id": item["id"],
             "question": item["question"],
@@ -225,24 +289,26 @@ def answer_evaluation(
             "evaluation_status": status
         }
 
+        # Replace the previous attempt for this question.
         results = pd.concat(
-            [results, pd.DataFrame([new_row])],
+            [
+                results,
+                pd.DataFrame([new_row])
+            ],
             ignore_index=True
         )
 
-        # Keep only the latest attempt for each question.
         results = results.drop_duplicates(
             subset=["question_id"],
             keep="last"
         ).reset_index(drop=True)
 
-        # Save immediately to preserve progress.
-        results.to_csv(
-            REPORT_PATH,
-            index=False
-        )
+        # Save after every attempt.
+        save_results(results)
 
-        # Stop if Gemini quota is exhausted.
+        print(f"Saved {question_id}: {status}")
+
+        # Stop immediately after a quota error.
         if status == "quota_exceeded":
             break
 
