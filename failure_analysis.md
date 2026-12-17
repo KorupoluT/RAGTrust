@@ -1,132 +1,79 @@
-# Failure Analysis – RAGTrust
+﻿# RAGTrust – Failure Analysis
 
 ## 1. Experiment Setup
 
-- **Dataset:** RAGTrust sample knowledge base
-- **Number of source documents:** 25
-- **Number of evaluation questions:** 30
-- **Embedding model:** all-MiniLM-L6-v2
-- **Vector search:** FAISS
-- **Generation and evaluation model:** Gemini 3.8 Flash
-- **Retrieval configurations compared:**
-  - Chunk size: 300, 500, and 800
-  - Top-K: 5
-- **Answer evaluation configuration:** Chunk size 500, Top-K 5
-- **Evaluation approach:** Expected-source retrieval validation and LLM-as-judge faithfulness scoring.
+| Parameter | Configuration |
+|---|---|
+| Knowledge base | 25 source documents |
+| Evaluation dataset | 30 questions |
+| Embedding model | all-MiniLM-L6-v2 |
+| Vector search | FAISS |
+| Generation and evaluation | Google Gemini |
+| Chunk sizes tested | 300, 500, 800 |
+| Top-K | 5 |
+| Evaluation methods | Expected-source validation and LLM-as-judge faithfulness scoring |
 
-## 2. Observed Failures
+## 2. Identified Failures
 
-| Failure ID | Question ID | Stage | Expected Behaviour | Actual Behaviour | Likely Cause |
-|---|---|---|---|---|---|
-| F-01 | Q08, Q09 | Evaluation | Complete answer generation and faithfulness evaluation | Gemini API quota was exhausted, interrupting evaluation | API request quota limitation |
-| F-02 | Q08 | Evaluation / Result tracking | Maintain one latest evaluation record per question | An earlier failed attempt and a later successful attempt appeared as separate CSV rows | Retry records were not initially deduplicated |
+| ID | Failure | Root Cause | Impact |
+|---|---|---|---|
+| F-01 | Evaluation stopped before all questions were processed | Gemini API quota exhaustion | Only 8 of 30 evaluations completed |
+| F-02 | Duplicate records appeared for Q08 | Earlier failed and later successful attempts were both recorded | Inaccurate progress and result reporting |
 
-### Failure F-01: API quota exhaustion
+### Root-cause analysis and corrective actions
 
-The evaluation process requires Gemini API requests for answer generation and faithfulness judging. During the evaluation batch, the API quota was exhausted. This resulted in incomplete evaluations for affected questions.
+**F-01 – API quota exhaustion:** Answer generation and faithfulness judging require Gemini API requests. The available quota was exhausted during evaluation. Quota-error detection and controlled batch processing were implemented to stop execution safely.
 
-This was an infrastructure limitation rather than evidence of a retrieval or answer-generation failure.
+**F-02 – Duplicate evaluation records:** Q08 initially received a quota-exceeded status and later completed successfully. Evaluation tracking was updated to retain the latest record per question ID, save progress incrementally, and skip previously completed questions.
 
-### Failure F-02: Duplicate evaluation records
+These were confirmed evaluation and reporting failures. No confirmed retrieval or generation failure has been established by the current experiments.
 
-Question Q08 initially received a quota-exceeded status. After a subsequent successful attempt, both records appeared in the CSV report.
+## 3. Experimental Results
 
-The evaluation logic was updated to retain the latest record for each question ID and skip questions that have already been completed.
+### Retrieval configuration comparison
 
-## 3. Root-Cause Analysis
+Test dataset: 30 questions | Top-K: 5
 
-### 3.1 API quota limitation
-- **Stage:** Evaluation
-- **Cause:** Gemini API request limits.
-- **Impact:** Evaluation could not complete all 30 questions.
-- **Resolution:** Added quota-error detection and stopped processing when the quota was exhausted.
+| Chunk Size | Retrieval Hits | Hit Rate |
+|---|---:|---:|
+| 300 | 30/30 | 100% |
+| 500 | 30/30 | 100% |
+| 800 | 30/30 | 100% |
 
-### 3.2 Duplicate result tracking
-- **Stage:** Evaluation and reporting
-- **Cause:** Previous attempts were not consistently deduplicated.
-- **Impact:** The same question could appear more than once in the CSV.
-- **Resolution:** Added duplicate removal using question IDs while retaining the latest attempt.
+All configurations retrieved at least one expected source for every test question. The results show equal expected-source hit rates, not equal ranking quality or answer correctness.
 
-No confirmed retrieval or generation failure has been established from the current experiments.
+### Answer faithfulness evaluation
 
-## 4. Changes Made
+| Metric | Result |
+|---|---:|
+| Total questions | 30 |
+| Completed evaluations | 8 |
+| Remaining evaluations | 22 |
+| Mean faithfulness score | 5.0/5 |
 
-| Change | Reason | Validation |
-|---|---|---|
-| Incremental CSV saving | Preserve results after each question | Results remain available after interrupted evaluation |
-| Completed-question tracking | Avoid repeating successful evaluations | Previously completed questions are skipped |
-| Duplicate removal | Prevent multiple latest records for one question | Q08 retains its successful result |
-| Quota-error detection | Stop safely when API quota is exhausted | Evaluation stops after a quota error |
-| Batch evaluation | Control the number of questions processed per run | Evaluation can continue in smaller batches |
+The score represents eight completed LLM-judge evaluations only. It is preliminary and does not establish perfect factual accuracy.
 
-## 5. Before/After Results
+## 4. Improvements Implemented
 
-### 5.1 Retrieval experiment results
+- Incremental CSV saving to preserve evaluation progress.
+- Completed-question tracking to avoid unnecessary re-evaluation.
+- Duplicate removal using question IDs.
+- Quota-error detection to stop interrupted batches safely.
+- Configurable batch processing for controlled evaluation runs.
 
-The retrieval experiment evaluated 30 questions under three chunk-size configurations, using Top-K = 5.
+The improvements address evaluation reliability and result tracking. A measured before-and-after accuracy improvement has not yet been established.
 
-| Chunk Size | Questions | Retrieval Hits | Retrieval Hit Rate |
-|---|---:|---:|---:|
-| 300 | 30 | 30 | 100% |
-| 500 | 30 | 30 | 100% |
-| 800 | 30 | 30 | 100% |
+## 5. Limitations and Future Work
 
-**Interpretation:**
+- Complete the remaining 22 answer evaluations.
+- Add Precision@K, Recall@K and MRR to assess retrieval quality more comprehensively.
+- Compare answer faithfulness across retrieval configurations.
+- Introduce human-reviewed evaluation alongside LLM judging.
+- Test more diverse questions, including questions with no answer in the knowledge base.
+- Investigate chunk overlap and alternative embedding models.
 
-All three configurations retrieved at least one expected source document within the top five results for every tested question.
+## Conclusion
 
-No configuration demonstrated a higher retrieval hit rate than the others. This result does not establish that all retrieved passages were equally relevant or that the generated answers were correct.
+RAGTrust demonstrates a working RAG evaluation pipeline with three retrieval configurations. All achieved a 100% expected-source hit rate on the current 30-question dataset. The evaluation workflow also incorporates incremental saving, duplicate handling and API quota detection.
 
-### 5.2 Answer faithfulness results
-
-- Total evaluation questions: 30
-- Successfully evaluated questions: 8
-- Remaining questions: 22
-- Mean faithfulness score among completed questions: 5.0/5
-- Completed questions with a score of 5.0: 8
-- Evaluation status: Incomplete due to Gemini API quota exhaustion.
-
-**Interpretation:**
-
-The eight completed evaluations received a faithfulness score of 5.0/5 from the LLM judge. These results are preliminary and should not be treated as proof of perfect answer quality across the entire dataset.
-
-### 5.3 Before/after comparison
-
-The main improvement so far is in evaluation reliability and result tracking, rather than measured model accuracy.
-
-- Before: Interrupted evaluations could leave duplicate records or repeat completed questions.
-- After: The updated evaluation logic saves progress incrementally, skips completed question IDs, and retains the latest attempt.
-
-A complete before/after accuracy comparison has not yet been established.
-
-## 6. Limitations
-
-1. LLM-as-judge scores are not independent factual verification.
-2. Retrieval hit rate depends on the quality of expected-source labels.
-3. Results apply only to the tested documents and questions.
-4. PDF extraction can miss tables, diagrams, and multi-column layouts.
-5. A high retrieval hit rate does not guarantee that the most relevant passage is ranked first.
-6. The current faithfulness evaluation is incomplete because of API quota limitations.
-7. The evaluation dataset may not represent every real-world RAG use case.
-8. The current experiments do not establish statistical significance between chunk-size configurations.
-
-## 7. Future Improvements
-
-1. Complete the remaining 22 answer evaluations.
-2. Compare faithfulness scores across different retrieval configurations.
-3. Evaluate retrieval precision and ranking quality in addition to hit rate.
-4. Add more diverse questions, including questions with missing answers.
-5. Test how chunk overlap affects retrieval performance.
-6. Explore alternative embedding models.
-7. Add human-reviewed answer evaluation to complement LLM-as-judge scoring.
-8. Improve handling of API failures and retry limits.
-
----
-
-**Conclusion**
-
-RAGTrust currently demonstrates a working retrieval evaluation pipeline with three tested chunk-size configurations and an incremental answer-evaluation workflow.
-
-The retrieval experiments achieved a 100% expected-source hit rate across the 30-question test set for all three configurations. Eight answer evaluations have been completed, with a mean LLM-judged faithfulness score of 5.0/5.
-
-Further evaluation is required before drawing conclusions about overall answer quality or selecting a best-performing configuration.
+Further testing is required to complete answer evaluation and establish broader conclusions about retrieval quality and answer reliability.
