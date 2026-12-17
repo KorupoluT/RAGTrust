@@ -1,0 +1,2 @@
+Application Security Basics
+Application security reduces risks from weaknesses in software and its configuration. Validate untrusted input, use parameterized database queries, encode output appropriately, enforce authorization on the server, and keep dependencies updated. The principle of least privilege grants only the permissions needed. Secrets should not be hard-coded or committed to source control. Logging should support investigation without exposing passwords, tokens, or sensitive personal data. Security testing should be part of the development lifecycle.

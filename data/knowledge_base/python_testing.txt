@@ -1,0 +1,2 @@
+Python Testing
+Automated tests check that software behaves as expected. The unittest module is included in the Python standard library; pytest is a popular third-party testing framework. Unit tests focus on small components, integration tests check interactions, and end-to-end tests exercise complete workflows. A useful test includes an arrangement phase, an action, and assertions. Parameterized tests cover multiple inputs. Mocks replace external dependencies. Tests should include normal cases, boundary values, invalid inputs, and regression cases.

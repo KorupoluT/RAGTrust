@@ -1,0 +1,2 @@
+FastAPI Request Validation
+FastAPI commonly uses Pydantic models to validate request bodies. A model inherits from BaseModel and declares typed fields. Invalid request data normally produces an HTTP 422 response with validation details. Field constraints can express limits such as minimum length or numeric bounds. Response models document and filter output data. Validation should happen at the API boundary so internal application code can work with predictable data structures.

@@ -1,0 +1,2 @@
+Machine Learning Workflow
+A typical machine learning workflow defines the problem, collects data, explores and cleans data, creates features, splits data, trains models, evaluates performance, and deploys and monitors the chosen model. Training data is used to fit model parameters. Validation data supports model selection and tuning. A held-out test set estimates generalization after decisions are complete. Data leakage occurs when information unavailable at prediction time influences training or evaluation and can produce misleadingly high scores.

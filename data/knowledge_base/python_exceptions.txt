@@ -1,0 +1,2 @@
+Python Exception Handling
+Exceptions represent errors or unusual conditions during execution. Use try for code that may fail and except to handle specific exception types. Avoid broad except Exception unless there is a clear recovery or logging strategy. The finally block runs whether or not an exception occurred and is useful for cleanup. raise can deliberately signal an error. Custom exceptions should usually inherit from Exception. Context managers, commonly used with the with statement, help reliably release resources such as files.

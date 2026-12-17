@@ -1,0 +1,2 @@
+Git Version Control
+Git is a distributed version control system. A repository stores project history. The working tree contains checked-out files; the staging area records changes selected for the next commit. git add stages changes, git commit records them, and git push sends commits to a remote. Branches support parallel work. A merge combines histories; a rebase reapplies commits on a new base. Small, descriptive commits make project history easier to understand. Never commit secrets such as API keys.

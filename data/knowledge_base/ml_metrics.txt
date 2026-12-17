@@ -1,0 +1,2 @@
+Machine Learning Evaluation Metrics
+For binary classification, precision is true positives divided by predicted positives; recall is true positives divided by actual positives. F1 is the harmonic mean of precision and recall. Accuracy is the fraction of all predictions that are correct and can be misleading on imbalanced datasets. A confusion matrix counts true positives, false positives, true negatives, and false negatives. Regression metrics include mean absolute error and root mean squared error. Metric choice should reflect the cost of different errors.

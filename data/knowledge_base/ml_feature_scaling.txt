@@ -1,0 +1,2 @@
+Feature Scaling
+Feature scaling transforms numerical features to comparable ranges. Standardization subtracts the training-set mean and divides by its standard deviation. Min-max scaling maps values to a selected interval, often zero to one. Scaling is important for distance-based methods such as k-nearest neighbours and for many gradient-based models. Fit scaling parameters on training data only, then apply the same transformation to validation and test data to avoid leakage.

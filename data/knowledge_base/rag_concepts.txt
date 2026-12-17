@@ -1,0 +1,2 @@
+Retrieval-Augmented Generation
+Retrieval-Augmented Generation combines information retrieval with text generation. A retriever selects relevant passages from an external knowledge source and supplies them as context to a language model. RAG can make answers more grounded in a supplied corpus and can expose source evidence. RAG does not guarantee correctness: retrieval can miss evidence, documents can be wrong, and a model can misinterpret context. Evaluation should inspect retrieval quality and answer support separately.

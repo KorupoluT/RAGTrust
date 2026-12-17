@@ -1,0 +1,2 @@
+FastAPI Introduction
+FastAPI is a Python framework for building APIs using standard Python type hints. Routes are declared with decorators such as @app.get and @app.post. FastAPI uses Starlette for web functionality and Pydantic for data validation. It automatically generates OpenAPI documentation, commonly available at /docs. Path parameters are part of the URL; query parameters follow a question mark; request bodies carry structured data. An ASGI server such as Uvicorn is commonly used to run a FastAPI application.

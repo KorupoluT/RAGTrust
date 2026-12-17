@@ -1,0 +1,2 @@
+FastAPI Dependency Injection
+FastAPI dependencies are callables declared with Depends. They can provide shared logic such as authentication, database sessions, configuration, or reusable query validation. Dependencies may themselves have dependencies, allowing a dependency graph. Yield-based dependencies can perform setup and cleanup around a request. Dependency overrides are useful in tests, for example replacing a real database dependency with a test implementation.

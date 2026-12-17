@@ -1,0 +1,2 @@
+Supervised Learning
+Supervised learning trains a model using examples with known target labels. Classification predicts categories, such as spam or not spam. Regression predicts continuous values, such as a house price. The model learns a mapping from input features to targets by minimizing a loss function. Performance should be assessed on data not used to fit the model. Class imbalance may require stratified splits, class weights, resampling, and metrics beyond accuracy.

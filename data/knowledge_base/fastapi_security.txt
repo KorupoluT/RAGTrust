@@ -1,0 +1,2 @@
+FastAPI Security
+API security includes authentication, authorization, input validation, transport security, and secret management. OAuth2 password bearer is one security scheme supported by FastAPI examples, but production authentication needs careful token lifecycle and password handling. Passwords should be hashed with a suitable password-hashing algorithm, never stored in plaintext. Authorization checks what an authenticated user may do. Store API keys in environment variables or a secret manager, and use HTTPS in deployed systems.

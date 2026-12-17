@@ -1,0 +1,2 @@
+Relational Databases
+A relational database stores data in tables made of rows and columns. A primary key uniquely identifies a row. A foreign key represents a relationship and can enforce referential integrity. SQL supports querying and modifying data. Normalization reduces undesirable duplication and update anomalies. Indexes can speed up reads but consume storage and add write overhead. Transactions group operations and are commonly described by ACID: atomicity, consistency, isolation, and durability.

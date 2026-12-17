@@ -1,0 +1,2 @@
+Overfitting and Regularization
+Overfitting occurs when a model captures noise or details specific to training data and performs poorly on unseen data. A large gap between training and validation performance can be a warning sign. Regularization penalizes model complexity; L1 can encourage sparse coefficients and L2 shrinks coefficients. Other approaches include more representative data, simpler models, early stopping, dropout in neural networks, and cross-validation. Underfitting occurs when a model is too simple to capture important patterns.

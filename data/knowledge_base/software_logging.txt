@@ -1,0 +1,2 @@
+Logging and Observability
+Logging records events that help developers understand application behaviour. Useful structured logs include timestamps, severity, event names, and correlation identifiers. Metrics summarize numerical behaviour such as request count, latency, and error rate. Traces show how a request travels across services. Observability combines logs, metrics, and traces to help explain system state. Avoid logging secrets and sensitive data. Logs should be actionable and have appropriate retention and access controls.

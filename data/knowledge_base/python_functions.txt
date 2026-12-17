@@ -1,0 +1,2 @@
+Python Functions
+A Python function is defined using def followed by a name, parameters, and an indented body. Parameters may have default values, and functions can accept *args for extra positional arguments and **kwargs for extra keyword arguments. return sends a result to the caller; a function without return produces None. Lambda expressions create small anonymous functions. Type hints document expected input and output types but are not enforced by the interpreter by default. Keep functions focused and test their edge cases.

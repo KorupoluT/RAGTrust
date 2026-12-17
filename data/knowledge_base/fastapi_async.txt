@@ -1,0 +1,2 @@
+FastAPI Asynchronous Endpoints
+FastAPI supports async def endpoints for asynchronous workloads. Awaitable I/O operations can yield control while waiting, allowing the event loop to serve other work. Use async libraries when calling async endpoints. A normal def endpoint is run in a thread pool by the framework. CPU-heavy work does not become faster merely by adding async; it may need a process pool, task queue, or specialized compute service. Avoid blocking calls inside async functions.

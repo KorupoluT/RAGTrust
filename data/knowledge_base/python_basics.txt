@@ -1,0 +1,2 @@
+Python Basics
+Python is a high-level, interpreted programming language known for readable syntax. Variables are names bound to objects; Python uses dynamic typing. Common built-in types include int, float, str, bool, list, tuple, dict, and set. A list is mutable and ordered; a tuple is immutable and ordered; a set stores unique hashable elements; a dictionary maps keys to values. Functions are defined with def and may return values with return. Exceptions can be handled with try, except, else, and finally. Virtual environments isolate project dependencies.

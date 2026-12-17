@@ -1,0 +1,2 @@
+Unsupervised Learning
+Unsupervised learning looks for structure in data without target labels. Clustering groups similar examples; dimensionality reduction represents data with fewer features. K-means assigns observations to a chosen number of clusters by minimizing within-cluster squared distances. It is sensitive to feature scale and initialization. PCA finds orthogonal directions of maximum variance and can be used for compression or visualization. Unsupervised outputs require interpretation and are not automatically meaningful categories.

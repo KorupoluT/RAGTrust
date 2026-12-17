@@ -1,0 +1,2 @@
+RAG Evaluation
+RAG evaluation should examine retrieval and generation separately. Retrieval metrics may include hit rate, recall at K, precision at K, and mean reciprocal rank, depending on available relevance labels. Generation evaluation may examine correctness, relevance, completeness, and faithfulness to retrieved context. An LLM-as-judge can scale some assessments but may be biased or inconsistent. Human review and carefully designed test cases remain important. Report dataset size, model versions, and evaluation limitations.

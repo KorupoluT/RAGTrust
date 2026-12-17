@@ -1,0 +1,212 @@
+[
+  {
+    "id": "Q01",
+    "question": "What Python collection is mutable and ordered?",
+    "expected_sources": [
+      "python_basics.txt"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "How do you define a function in Python?",
+    "expected_sources": [
+      "python_functions.txt"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "What does self refer to in a Python class?",
+    "expected_sources": [
+      "python_oop.txt"
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "When should a finally block be used?",
+    "expected_sources": [
+      "python_exceptions.txt"
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "What is the difference between unit and integration tests?",
+    "expected_sources": [
+      "python_testing.txt"
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "Which framework is commonly used to serve FastAPI applications?",
+    "expected_sources": [
+      "fastapi_intro.txt"
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "What response status is normally returned for invalid FastAPI request data?",
+    "expected_sources": [
+      "fastapi_validation.txt"
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "How does FastAPI dependency injection work?",
+    "expected_sources": [
+      "fastapi_dependencies.txt"
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "How should passwords and API keys be handled in an API?",
+    "expected_sources": [
+      "fastapi_security.txt"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "Does async make CPU-heavy work faster automatically?",
+    "expected_sources": [
+      "fastapi_async.txt"
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "What is data leakage in machine learning?",
+    "expected_sources": [
+      "ml_workflow.txt"
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "What is the difference between classification and regression?",
+    "expected_sources": [
+      "ml_supervised.txt"
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "What is unsupervised learning used for?",
+    "expected_sources": [
+      "ml_unsupervised.txt"
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "How are precision and recall calculated?",
+    "expected_sources": [
+      "ml_metrics.txt"
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "What is overfitting and how can it be reduced?",
+    "expected_sources": [
+      "ml_overfitting.txt"
+    ]
+  },
+  {
+    "id": "Q16",
+    "question": "Why should a scaler be fitted only on training data?",
+    "expected_sources": [
+      "ml_feature_scaling.txt"
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "What is the difference between high cohesion and low coupling?",
+    "expected_sources": [
+      "software_design.txt"
+    ]
+  },
+  {
+    "id": "Q18",
+    "question": "What is the purpose of the Git staging area?",
+    "expected_sources": [
+      "software_git.txt"
+    ]
+  },
+  {
+    "id": "Q19",
+    "question": "What do GET, POST, PUT, PATCH and DELETE commonly mean?",
+    "expected_sources": [
+      "software_api.txt"
+    ]
+  },
+  {
+    "id": "Q20",
+    "question": "What are primary keys and foreign keys?",
+    "expected_sources": [
+      "software_databases.txt"
+    ]
+  },
+  {
+    "id": "Q21",
+    "question": "What does the principle of least privilege mean?",
+    "expected_sources": [
+      "software_security.txt"
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "What is the difference between logs, metrics and traces?",
+    "expected_sources": [
+      "software_logging.txt"
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "Why are staging environments and rollback plans useful?",
+    "expected_sources": [
+      "software_deployment.txt"
+    ]
+  },
+  {
+    "id": "Q24",
+    "question": "What are the two main stages in a RAG system?",
+    "expected_sources": [
+      "rag_concepts.txt"
+    ]
+  },
+  {
+    "id": "Q25",
+    "question": "Why should retrieval and generation be evaluated separately?",
+    "expected_sources": [
+      "rag_evaluation.txt"
+    ]
+  },
+  {
+    "id": "Q26",
+    "question": "Which Python data type stores unique hashable elements?",
+    "expected_sources": [
+      "python_basics.txt"
+    ]
+  },
+  {
+    "id": "Q27",
+    "question": "What is a Pydantic model used for in FastAPI?",
+    "expected_sources": [
+      "fastapi_validation.txt"
+    ]
+  },
+  {
+    "id": "Q28",
+    "question": "What is the purpose of a confusion matrix?",
+    "expected_sources": [
+      "ml_metrics.txt"
+    ]
+  },
+  {
+    "id": "Q29",
+    "question": "What does a foreign key enforce in a relational database?",
+    "expected_sources": [
+      "software_databases.txt"
+    ]
+  },
+  {
+    "id": "Q30",
+    "question": "Why is an LLM-as-judge not independent proof of correctness?",
+    "expected_sources": [
+      "rag_evaluation.txt"
+    ]
+  }
+]

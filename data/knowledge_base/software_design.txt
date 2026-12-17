@@ -1,0 +1,2 @@
+Software Design Principles
+Software design organizes a system into components with clear responsibilities and interfaces. High cohesion means a module's responsibilities are closely related. Low coupling means modules depend less on each other's internal details. Abstraction hides unnecessary implementation details. Encapsulation protects internal state. Separation of concerns divides different responsibilities. Design should support change and testability without adding unnecessary complexity. Patterns are reusable approaches, not rules that must be applied everywhere.

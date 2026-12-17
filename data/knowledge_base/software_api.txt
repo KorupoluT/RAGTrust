@@ -1,0 +1,2 @@
+API Design
+An application programming interface defines how software components communicate. REST-style APIs commonly use resources and HTTP methods: GET reads, POST creates or triggers processing, PUT replaces, PATCH partially updates, and DELETE removes. Status codes communicate outcomes; 2xx indicates success, 4xx generally indicates a client-side problem, and 5xx indicates a server-side problem. APIs should validate inputs, return consistent errors, document schemas, and consider pagination, authentication, rate limiting, and versioning.

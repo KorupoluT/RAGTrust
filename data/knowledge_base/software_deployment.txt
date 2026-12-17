@@ -1,0 +1,2 @@
+Software Deployment
+Deployment makes a software version available in a target environment. Common environments include development, testing, staging, and production. Configuration should be separated from code so environments can use different settings. CI pipelines automate checks such as linting and tests. CD pipelines automate or support release. Rollback plans, health checks, monitoring, and database migration strategies reduce deployment risk. Containers package an application and its dependencies into a portable image.
